@@ -1,0 +1,16 @@
+{
+  "name": "shoe-co",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shoe Co retail POS — Next.js, Express, MongoDB",
+  "scripts": {
+    "dev": "npm run dev --prefix client",
+    "dev:client": "npm run dev --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "build": "npm run build --prefix client",
+    "build:server": "npm run build --prefix server",
+    "start": "npm run start --prefix client",
+    "install:all": "npm install --prefix client && npm install --prefix server",
+    "typecheck": "npm run typecheck --prefix server && npm run lint --prefix client"
+  }
+}
