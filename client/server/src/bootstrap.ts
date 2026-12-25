@@ -1,9 +1,8 @@
 import { createApp } from "./app";
 import { connectDb } from "./config/db";
-import { env } from "./config/env";
 import { seedOriginalSales } from "./seed/seedOriginalSales";
 
-async function bootstrap() {
+export async function createReadyApp() {
   try {
     await connectDb();
     await seedOriginalSales();
@@ -12,10 +11,5 @@ async function bootstrap() {
     console.warn(error);
   }
 
-  const app = createApp();
-  app.listen(env.port, () => {
-    console.log(`Shoe Co API running on http://localhost:${env.port}`);
-  });
+  return createApp();
 }
-
-bootstrap();

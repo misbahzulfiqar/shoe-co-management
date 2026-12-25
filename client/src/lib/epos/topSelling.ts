@@ -30,7 +30,9 @@ export const ORIGINAL_TOP_SELLING: TopSellingItem[] = [
   { name: "BEASY 5 MG TAB", quantity: 5, amount: 70 },
 ];
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
+import { getApiBaseUrl } from "../apiBase";
+
+const API_URL = getApiBaseUrl();
 
 export async function fetchTopSellingItems(): Promise<TopSellingItem[]> {
   try {

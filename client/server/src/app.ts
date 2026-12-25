@@ -11,9 +11,20 @@ export function createApp() {
   const app = express();
 
   app.use(helmet());
+  const allowedOrigins = env.clientOrigin.split(",").map((value) => value.trim());
   app.use(
     cors({
-      origin: env.clientOrigin,
+      origin(origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+          callback(null, true);
+          return;
+        }
+        if (process.env.VERCEL_URL && origin.endsWith(".vercel.app")) {
+          callback(null, true);
+          return;
+        }
+        callback(null, allowedOrigins[0] ?? true);
+      },
       credentials: true,
     })
   );
